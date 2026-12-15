@@ -33,10 +33,11 @@ Environment: one fresh SQLite DB; SKU BX-01; capacity 8; Chromium 143.0.7499.0 a
 
 ## Re-run both sides
 
-The Git tag `candidate-red` marks the tested pre-fix source. It is only present when the project is cloned with Git history (or cloned from the supplied Git bundle), not in a flat source ZIP.
+On GitHub, the [`candidate-red` branch](https://github.com/Bilalshaikh32/dispatchguard-qa/tree/candidate-red) preserves the tested pre-fix source. The separate Git bundle uses a local tag with the same name. Recorded commit IDs in the raw observations are from that local Git history; the GitHub branch has the same pre-fix file tree. A flat source ZIP does not contain Git history.
 
 ```sh
-git worktree add --detach ../dispatchguard-red candidate-red
+git fetch origin candidate-red
+git worktree add --detach ../dispatchguard-red FETCH_HEAD
 cd ../dispatchguard-red
 npm ci
 npx playwright install chromium
