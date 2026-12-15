@@ -107,6 +107,10 @@ def transition(path, order_id, target):
         current = row(db, order_id)
         if target not in NEXT[current["state"]]:
             raise DomainError(409, "STATE_CONFLICT", f"Order #{order_id} is {current['state'].lower()}; it cannot be moved to {target.lower()}.")
+        if target == "CANCELLED":
+            # Return the original reservation under the same writer lock as its state and event.
+            db.execute("UPDATE inventory SET available = available + ? WHERE sku = ?",
+                       (current["quantity"], current["sku"]))
         db.execute("UPDATE orders SET state = ? WHERE id = ?", (target, order_id))
         db.execute("INSERT INTO order_event (order_id, previous, next) VALUES (?, ?, ?)", (order_id, current["state"], target))
         return row(db, order_id)
