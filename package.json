@@ -1,0 +1,18 @@
+{
+  "name": "dispatchguard-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Release QA for a synthetic warehouse reservation board",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api-db",
+    "test:browser": "playwright test --project=desktop-chromium --project=mobile-viewport",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "@types/node": "22.15.30",
+    "typescript": "5.9.3"
+  }
+}

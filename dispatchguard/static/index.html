@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DispatchGuard | Warehouse Desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><span class="mark" aria-hidden="true">DG</span><span>DispatchGuard</span><span class="tag">LOCAL QA DEMO</span></div></header>
+  <main class="wrap">
+    <div class="intro"><p class="eyebrow">WAREHOUSE · SHIFT BOARD</p><h1>Warehouse Desk</h1><p>Reserve an order, pack it, then dispatch it. Cancel before dispatch to return stock.</p></div>
+    <div class="layout">
+      <section class="card stock" aria-labelledby="stock-title">
+        <p class="eyebrow">LIVE INVENTORY · BX-01</p>
+        <h2 id="stock-title">Box stock</h2>
+        <p class="counter"><output id="stock" aria-label="Available units">–</output> <span id="capacity">available</span></p>
+        <meter id="stock-meter" aria-label="Warehouse inventory" min="0" max="8" value="0"></meter>
+      </section>
+      <section class="card" aria-labelledby="reserve-title">
+        <h2 id="reserve-title">New reservation</h2>
+        <p>A reservation holds units immediately.</p>
+        <form id="reserve-form">
+          <label for="quantity">Units to reserve</label>
+          <div class="inputs"><input id="quantity" name="quantity" type="number" min="1" max="8" required value="1"><button type="submit" disabled>Reserve units</button></div>
+        </form>
+      </section>
+    </div>
+    <div class="notice" id="message" role="status" aria-live="polite">Loading warehouse data…</div>
+    <section class="card queue" aria-labelledby="queue-title">
+      <div class="queue-title"><div><p class="eyebrow">ORDER LIFECYCLE</p><h2 id="queue-title">Order queue</h2></div><button id="refresh" type="button" class="subtle">Refresh board</button></div>
+      <p id="empty" hidden>No orders yet. Create a reservation to start.</p>
+      <ul id="orders" class="orders"></ul>
+    </section>
+    <footer>Synthetic data only · No external systems or customer information</footer>
+  </main>
+</body>
+</html>
