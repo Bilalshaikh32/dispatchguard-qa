@@ -1,0 +1,295 @@
+{
+  "environment": {
+    "Python": "3.12.16",
+    "Node": "24.24.0",
+    "Playwright Test": "1.57.0",
+    "Chromium": "143.0.7499.0"
+  },
+  "provenance": "Selected unmodified JSON attachments decoded from actual Playwright runs. Absolute paths and raw server logs omitted.",
+  "candidate": {
+    "git": "b0b858080f0bac2f07eed415f2f716fcbc20975d",
+    "started_utc": "2026-12-15T18:12:25.087Z",
+    "passed": 16,
+    "failed": 5,
+    "skipped": 0,
+    "observations": [
+      {
+        "case": "DG-03 \u00b7 competing requests against the final units cannot oversell",
+        "project": "api-db",
+        "result": "passed",
+        "competing-claims-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 0,
+            "held": 8,
+            "dispatched": 0,
+            "discrepancy": 0,
+            "order_count": 2,
+            "event_count": 2
+          }
+        ]
+      },
+      {
+        "case": "DG-04 \u00b7 cancel from RESERVED restores inventory exactly once",
+        "project": "api-db",
+        "result": "failed",
+        "cancel-and-repeat-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 5,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 3,
+            "order_count": 1,
+            "event_count": 2
+          }
+        ],
+        "cancellation-http.json": {
+          "first": 200,
+          "repeated": 409,
+          "details": {
+            "id": 1,
+            "sku": "BX-01",
+            "quantity": 3,
+            "state": "CANCELLED",
+            "events": [
+              {
+                "from": null,
+                "to": "RESERVED"
+              },
+              {
+                "from": "RESERVED",
+                "to": "CANCELLED"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "DG-04 \u00b7 cancel from PACKED restores inventory exactly once",
+        "project": "api-db",
+        "result": "failed",
+        "cancel-and-repeat-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 5,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 3,
+            "order_count": 1,
+            "event_count": 3
+          }
+        ],
+        "cancellation-http.json": {
+          "first": 200,
+          "repeated": 409,
+          "details": {
+            "id": 1,
+            "sku": "BX-01",
+            "quantity": 3,
+            "state": "CANCELLED",
+            "events": [
+              {
+                "from": null,
+                "to": "RESERVED"
+              },
+              {
+                "from": "RESERVED",
+                "to": "PACKED"
+              },
+              {
+                "from": "PACKED",
+                "to": "CANCELLED"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "DG-06 \u00b7 simultaneous pack and cancel yield a valid serial audit trail",
+        "project": "api-db",
+        "result": "failed",
+        "concurrent-transitions-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 6,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 2,
+            "order_count": 1,
+            "event_count": 3
+          }
+        ]
+      },
+      {
+        "case": "DG-08 \u00b7 cancelling returns stock in the same browser view",
+        "project": "desktop-chromium",
+        "result": "failed"
+      },
+      {
+        "case": "DG-08 \u00b7 cancelling returns stock in the same browser view",
+        "project": "mobile-viewport",
+        "result": "failed"
+      }
+    ]
+  },
+  "fixed": {
+    "git": "77f6e3ca55f1c8f0b666f1525d0e3e15f1def592",
+    "started_utc": "2026-12-15T18:13:31.022Z",
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "observations": [
+      {
+        "case": "DG-03 \u00b7 competing requests against the final units cannot oversell",
+        "project": "api-db",
+        "result": "passed",
+        "competing-claims-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 0,
+            "held": 8,
+            "dispatched": 0,
+            "discrepancy": 0,
+            "order_count": 2,
+            "event_count": 2
+          }
+        ]
+      },
+      {
+        "case": "DG-04 \u00b7 cancel from RESERVED restores inventory exactly once",
+        "project": "api-db",
+        "result": "passed",
+        "cancel-and-repeat-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 8,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 0,
+            "order_count": 1,
+            "event_count": 2
+          }
+        ],
+        "cancellation-http.json": {
+          "first": 200,
+          "repeated": 409,
+          "details": {
+            "id": 1,
+            "sku": "BX-01",
+            "quantity": 3,
+            "state": "CANCELLED",
+            "events": [
+              {
+                "from": null,
+                "to": "RESERVED"
+              },
+              {
+                "from": "RESERVED",
+                "to": "CANCELLED"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "DG-04 \u00b7 cancel from PACKED restores inventory exactly once",
+        "project": "api-db",
+        "result": "passed",
+        "cancel-and-repeat-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 8,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 0,
+            "order_count": 1,
+            "event_count": 3
+          }
+        ],
+        "cancellation-http.json": {
+          "first": 200,
+          "repeated": 409,
+          "details": {
+            "id": 1,
+            "sku": "BX-01",
+            "quantity": 3,
+            "state": "CANCELLED",
+            "events": [
+              {
+                "from": null,
+                "to": "RESERVED"
+              },
+              {
+                "from": "RESERVED",
+                "to": "PACKED"
+              },
+              {
+                "from": "PACKED",
+                "to": "CANCELLED"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "DG-06 \u00b7 simultaneous pack and cancel yield a valid serial audit trail",
+        "project": "api-db",
+        "result": "passed",
+        "concurrent-transitions-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 8,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 0,
+            "order_count": 1,
+            "event_count": 3
+          }
+        ]
+      },
+      {
+        "case": "DG-08 \u00b7 cancelling returns stock in the same browser view",
+        "project": "desktop-chromium",
+        "result": "passed",
+        "browser-cancel-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 8,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 0,
+            "order_count": 1,
+            "event_count": 2
+          }
+        ]
+      },
+      {
+        "case": "DG-08 \u00b7 cancelling returns stock in the same browser view",
+        "project": "mobile-viewport",
+        "result": "passed",
+        "browser-cancel-sql.json": [
+          {
+            "sku": "BX-01",
+            "capacity": 8,
+            "available": 8,
+            "held": 0,
+            "dispatched": 0,
+            "discrepancy": 0,
+            "order_count": 1,
+            "event_count": 2
+          }
+        ]
+      }
+    ]
+  }
+}
