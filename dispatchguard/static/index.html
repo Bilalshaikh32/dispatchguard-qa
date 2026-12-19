@@ -10,7 +10,7 @@
 <body>
   <header><div class="wrap"><span class="mark" aria-hidden="true">DG</span><span>DispatchGuard</span><span class="tag">LOCAL QA DEMO</span></div></header>
   <main class="wrap">
-    <div class="intro"><p class="eyebrow">WAREHOUSE · SHIFT BOARD</p><h1>Warehouse Desk</h1><p>Reserve an order, pack it, then dispatch it. Cancel before dispatch to return stock.</p></div>
+    <div class="intro"><p class="eyebrow">WAREHOUSE · SHIFT BOARD</p><h1>Warehouse Desk</h1><p>Reserve an order, pack it, then dispatch it. Cancel before dispatch to return stock.</p><ol class="workflow" aria-label="Order workflow"><li><b>01</b>Reserve</li><li><b>02</b>Pack</li><li><b>03</b>Dispatch</li></ol></div>
     <div class="layout">
       <section class="card stock" aria-labelledby="stock-title">
         <p class="eyebrow">LIVE INVENTORY · BX-01</p>
@@ -19,7 +19,7 @@
         <meter id="stock-meter" aria-label="Warehouse inventory" min="0" max="8" value="0"></meter>
       </section>
       <section class="card" aria-labelledby="reserve-title">
-        <h2 id="reserve-title">New reservation</h2>
+        <p class="eyebrow">WAREHOUSE ACTION</p><h2 id="reserve-title">New reservation</h2>
         <p>A reservation holds units immediately.</p>
         <form id="reserve-form">
           <label for="quantity">Units to reserve</label>

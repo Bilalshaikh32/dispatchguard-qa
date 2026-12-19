@@ -45,6 +45,7 @@ function draw(board) {
     heading.textContent = "Order #" + order.id;
     const state = document.createElement("span");
     state.className = "badge";
+    state.dataset.state = order.state;
     state.textContent = order.state;
     heading.append(state);
     const description = document.createElement("p");
