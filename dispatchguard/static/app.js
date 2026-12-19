@@ -6,6 +6,9 @@ const list = document.querySelector("#orders");
 const message = document.querySelector("#message");
 const refresh = document.querySelector("#refresh");
 let busy = false;
+const stockFill = document.querySelector("#stock-fill");
+const counts = Object.fromEntries([...document.querySelectorAll("[data-count]")].map(node => [node.dataset.count, node]));
+let lastDraw = null;
 
 function notice(text, tone = "info") {
   message.textContent = text;
@@ -32,13 +35,20 @@ function button(label, kind, callback) {
 
 function draw(board) {
   document.querySelector("#stock").textContent = board.inventory.available;
-  document.querySelector("#stock-meter").value = board.inventory.available;
+  const meter = document.querySelector("#stock-meter");
+  meter.max = board.inventory.capacity;
+  meter.value = board.inventory.available;
+  stockFill.style.setProperty("--level", String(board.inventory.available / Math.max(1, board.inventory.capacity)));
+  const totals = {RESERVED: 0, PACKED: 0, DISPATCHED: 0};
+  for (const order of board.orders) if (Object.hasOwn(totals, order.state)) totals[order.state]++;
+  for (const [stage, node] of Object.entries(counts)) node.textContent = totals[stage];
   document.querySelector("#capacity").textContent = "of " + board.inventory.capacity + " available";
   document.querySelector("#empty").hidden = board.orders.length !== 0;
   list.replaceChildren();
   for (const order of board.orders) {
     const item = document.createElement("li");
     item.className = "order";
+    if (lastDraw && lastDraw.get(order.id) !== order.state) item.dataset.changed = "true";
     item.setAttribute("aria-label", "Order #" + order.id);
     const label = document.createElement("div");
     const heading = document.createElement("h3");
@@ -66,6 +76,7 @@ function draw(board) {
     item.append(actions);
     list.append(item);
   }
+  lastDraw = new Map(board.orders.map(order => [order.id, order.state]));
 }
 
 function setBusy(value) {

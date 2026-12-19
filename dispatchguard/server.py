@@ -10,7 +10,13 @@ from urllib.parse import urlsplit
 from . import store
 
 STATIC = Path(__file__).with_name("static")
-ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "application/javascript"), "/style.css": ("style.css", "text/css")}
+ASSETS = {
+    "/": ("index.html", "text/html"),
+    "/app.js": ("app.js", "application/javascript"),
+    "/style.css": ("style.css", "text/css"),
+    "/dispatch-mark.svg": ("dispatch-mark.svg", "image/svg+xml"),
+    "/warehouse-racks.webp": ("warehouse-racks.webp", "image/webp"),
+}
 ORDER_PATH = re.compile(r"/api/orders/([1-9][0-9]{0,8})")
 MOVE_PATH = re.compile(r"/api/orders/([1-9][0-9]{0,8})/transition")
 
@@ -18,7 +24,7 @@ MOVE_PATH = re.compile(r"/api/orders/([1-9][0-9]{0,8})/transition")
 class Handler(BaseHTTPRequestHandler):
     def send_payload(self, status, data, media="application/json"):
         self.send_response(status)
-        self.send_header("Content-Type", media + "; charset=utf-8")
+        self.send_header("Content-Type", media if media.startswith("image/") else media + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()

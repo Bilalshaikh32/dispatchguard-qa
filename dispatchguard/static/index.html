@@ -3,37 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#181918">
   <title>DispatchGuard | Warehouse Desk</title>
+  <link rel="icon" href="/dispatch-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/app.js"></script>
 </head>
 <body>
-  <header><div class="wrap"><span class="mark" aria-hidden="true">DG</span><span>DispatchGuard</span><span class="tag">LOCAL QA DEMO</span></div></header>
-  <main class="wrap">
-    <div class="intro"><p class="eyebrow">WAREHOUSE · SHIFT BOARD</p><h1>Warehouse Desk</h1><p>Reserve an order, pack it, then dispatch it. Cancel before dispatch to return stock.</p><ol class="workflow" aria-label="Order workflow"><li><b>01</b>Reserve</li><li><b>02</b>Pack</li><li><b>03</b>Dispatch</li></ol></div>
-    <div class="layout">
-      <section class="card stock" aria-labelledby="stock-title">
-        <p class="eyebrow">LIVE INVENTORY · BX-01</p>
-        <h2 id="stock-title">Box stock</h2>
-        <p class="counter"><output id="stock" aria-label="Available units">–</output> <span id="capacity">available</span></p>
-        <meter id="stock-meter" aria-label="Warehouse inventory" min="0" max="8" value="0"></meter>
-      </section>
-      <section class="card" aria-labelledby="reserve-title">
-        <p class="eyebrow">WAREHOUSE ACTION</p><h2 id="reserve-title">New reservation</h2>
-        <p>A reservation holds units immediately.</p>
-        <form id="reserve-form">
-          <label for="quantity">Units to reserve</label>
-          <div class="inputs"><input id="quantity" name="quantity" type="number" min="1" max="8" required value="1"><button type="submit" disabled>Reserve units</button></div>
-        </form>
-      </section>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><img src="/dispatch-mark.svg" width="42" height="42" alt=""><div><strong>DispatchGuard</strong><span>WAREHOUSE CONTROL</span></div></div>
+      <span class="terminal-label"><span></span> LOCAL QA DEMO</span>
     </div>
-    <div class="notice" id="message" role="status" aria-live="polite">Loading warehouse data…</div>
-    <section class="card queue" aria-labelledby="queue-title">
-      <div class="queue-title"><div><p class="eyebrow">ORDER LIFECYCLE</p><h2 id="queue-title">Order queue</h2></div><button id="refresh" type="button" class="subtle">Refresh board</button></div>
-      <p id="empty" hidden>No orders yet. Create a reservation to start.</p>
-      <ul id="orders" class="orders"></ul>
-    </section>
-    <footer>Synthetic data only · No external systems or customer information</footer>
+  </header>
+  <main class="wrap">
+    <div class="page-title">
+      <div><p class="kicker">OPERATIONS / FULFILLMENT</p><h1>Warehouse Desk</h1></div>
+      <p>Reserve stock, prepare a shipment, then send it out. Cancel before dispatch to release the units.</p>
+    </div>
+
+    <div class="workbench">
+      <aside class="control-rail" aria-label="Stock and reservation">
+        <section class="stock" aria-labelledby="stock-title">
+          <div class="panel-heading"><h2 id="stock-title">Box stock</h2><span class="sku">BX-01</span></div>
+          <p class="counter"><output id="stock" aria-label="Available units">–</output> <span id="capacity">available</span></p>
+          <meter class="sr-only" id="stock-meter" aria-label="Warehouse inventory" min="0" max="8" value="0"></meter>
+          <div class="stock-track" aria-hidden="true"><span id="stock-fill"></span></div>
+          <p class="stock-copy">Units remaining in this demo bin.</p>
+        </section>
+
+        <section class="reservation" aria-labelledby="reserve-title">
+          <p class="kicker">INBOUND REQUEST</p>
+          <h2 id="reserve-title">New reservation</h2>
+          <form id="reserve-form">
+            <label for="quantity">Units to reserve</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="8" required value="1">
+            <button type="submit" disabled>Reserve units <span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+      </aside>
+
+      <section class="queue" aria-labelledby="queue-title">
+        <div class="queue-title"><div><p class="kicker">01 / SHIPMENT BOARD</p><h2 id="queue-title">Order queue</h2></div><button id="refresh" type="button" class="subtle">Refresh board</button></div>
+        <ol class="workflow" aria-label="Order workflow">
+          <li data-stage="RESERVED"><span class="stage-id">01</span><span>Reserved</span><strong data-count="RESERVED">0</strong></li>
+          <li data-stage="PACKED"><span class="stage-id">02</span><span>Packed</span><strong data-count="PACKED">0</strong></li>
+          <li data-stage="DISPATCHED"><span class="stage-id">03</span><span>Dispatched</span><strong data-count="DISPATCHED">0</strong></li>
+        </ol>
+        <div class="notice" id="message" role="status" aria-live="polite">Loading warehouse data…</div>
+        <p id="empty" hidden>No orders yet. Create a reservation to start.</p>
+        <ul id="orders" class="orders"></ul>
+      </section>
+
+      <aside class="photo-rail" aria-labelledby="reference-title">
+        <p class="kicker">02 / FLOOR REFERENCE</p><h2 id="reference-title">Pallet storage</h2>
+        <figure>
+          <img class="reference-image" src="/warehouse-racks.webp" width="640" height="735" alt="A warehouse aisle with pallets stacked on tall metal shelving">
+          <figcaption><strong>WAREHOUSE REFERENCE</strong><span>Photo by <a href="https://commons.wikimedia.org/wiki/File:Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg" target="_blank" rel="noopener noreferrer">Nenad Stojković (Shixart1985)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Cropped and resized. Reference only; not the demo facility.</span></figcaption>
+        </figure>
+      </aside>
+    </div>
+    <footer><span>DISPATCHGUARD / DEMO ENVIRONMENT</span><span>Synthetic data only · No external systems or customer information</span></footer>
   </main>
 </body>
 </html>
