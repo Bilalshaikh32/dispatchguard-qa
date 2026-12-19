@@ -72,6 +72,6 @@ test("DG-10 · rejected reservation preserves input and communicates available u
   await reserve.click();
   await expect(page.getByRole("status").filter({ hasText: "Only 1 unit(s) are available" })).toBeVisible();
   await expect(field).toHaveValue("2");
-  await expect(page.getByRole("listitem")).toHaveCount(1);
+  await expect(page.locator("#orders").getByRole("listitem")).toHaveCount(1);
   expect(await warehouse.reconcile("ui-stock-conflict")).toMatchObject({ available: 1, held: 7, discrepancy: 0, event_count: 1 });
 });
